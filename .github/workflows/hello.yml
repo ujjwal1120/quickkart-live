@@ -16,13 +16,17 @@ jobs:
         runs-on: ubuntu-latest
         steps: 
             - name: greetings
+              if: ${{ github.event_name == 'workflow_dispatch' }}
               run: echo "Hello ${{ github.event.inputs.name }}"
             - name: bye
-              run: echo "Bye" 
+            #   if: ${{ github.event_name == 'workflow_dispatch' }}
+              run: echo "Bye ${{ github.event.inputs.name }}" 
     say-hi:
         runs-on: ubuntu-latest
         steps: 
             - name: greetings
-              run: echo "Hi"
+              if: ${{ github.event_name == 'workflow_dispatch' }}
+              run: echo "Hi ${{ github.event.inputs.name }}"
             - name: bye
+            #   if: ${{ github.event_name == 'workflow_dispatch' }}
               run: echo "Bye-Bye"
